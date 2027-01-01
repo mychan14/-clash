@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 14:08:31",
+  "generated": "2027-01-01 14:10:32",
   "sources": [
     {
       "source": "own[api.sub-100.one]",
@@ -19,7 +19,7 @@
     {
       "source": "own[inline-sub]",
       "kind": "yaml-config",
-      "count": 40
+      "count": 56
     },
     {
       "source": "free[lemon_clash.yaml]",
@@ -62,80 +62,80 @@
       "count": 32
     }
   ],
-  "raw": 4248,
+  "raw": 4264,
   "deduped": 1400,
   "tested": 1400,
-  "passed": 1331,
+  "passed": 1338,
   "kept": 80,
   "top": [
     {
       "name": "美国 1-3MB/s dae17f",
-      "delay": 258,
+      "delay": 236,
       "type": "ss",
       "server": "169.197.141.84",
       "port": 443
     },
     {
-      "name": "美国 1-3MB/s ef7a22",
-      "delay": 331,
-      "type": "http",
-      "server": "3.224.225.34",
-      "port": 443
-    },
-    {
       "name": "WARP-CF",
-      "delay": 377,
+      "delay": 317,
       "type": "wireguard",
       "server": "162.159.192.9",
       "port": 2408
     },
     {
+      "name": "🇨🇦CA_236|608KB/s|Z001-260618 [a3de170161f9]",
+      "delay": 354,
+      "type": "http",
+      "server": "142.44.210.129",
+      "port": 443
+    },
+    {
       "name": "26 | 🇨🇦CA | 277ms | vless",
-      "delay": 384,
+      "delay": 357,
       "type": "vless",
       "server": "151.101.1.242",
       "port": 443
     },
     {
-      "name": "🇺🇸 美国 608",
-      "delay": 536,
-      "type": "http",
-      "server": "138.199.35.215",
-      "port": 9002
+      "name": "VLESS-9ms-007",
+      "delay": 385,
+      "type": "vless",
+      "server": "minimize-evenness.cdn-content.com",
+      "port": 443
     },
     {
-      "name": "🇺🇸US_108|9.6MB/s|R002-260618 [712a67040d3e]",
-      "delay": 539,
+      "name": "美国 1-3MB/s ef7a22",
+      "delay": 392,
       "type": "http",
-      "server": "138.199.35.206",
-      "port": 9002
+      "server": "3.224.225.34",
+      "port": 443
     },
     {
-      "name": "🇺🇸US_2183|5.9MB/s|R002-260618 [46f138140335]",
-      "delay": 549,
-      "type": "http",
-      "server": "138.199.35.198",
-      "port": 9002
+      "name": "北美地区+V2CROSS.COM",
+      "delay": 423,
+      "type": "ss",
+      "server": "169.197.141.221",
+      "port": 19999
     },
     {
-      "name": "🇺🇸US_2148|2.5MB/s [d4a1bf05a3c6]",
-      "delay": 554,
-      "type": "http",
-      "server": "138.199.35.200",
-      "port": 9002
+      "name": "10 | 🇺🇸US | 197ms | vless",
+      "delay": 457,
+      "type": "vless",
+      "server": "23.238.36.72",
+      "port": 443
     },
     {
       "name": "🇺🇸US_2059|9.0MB/s|R002-260618 [c3dbb088df2e]",
-      "delay": 558,
+      "delay": 518,
       "type": "http",
       "server": "138.199.35.209",
       "port": 9002
     },
     {
-      "name": "🇺🇸 美国 597",
-      "delay": 559,
+      "name": "🇺🇸US_2221|7.7MB/s|Z001-260618 [2b7e59ddc74e]",
+      "delay": 532,
       "type": "http",
-      "server": "138.199.35.202",
+      "server": "138.199.35.215",
       "port": 9002
     }
   ],

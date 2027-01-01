@@ -1,0 +1,9 @@
+{
+  "name": "clash-sub-sync",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily cloud-hosted Clash/Mihomo subscription built from the Accademia template",
+  "dependencies": {
+    "yaml": "^2.6.1"
+  }
+}

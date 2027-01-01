@@ -1,0 +1,6 @@
+_tmp_*.yml
+_tmp_*.json
+_test_config.yaml
+cache.db
+mihomo*
+node_modules/

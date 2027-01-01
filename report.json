@@ -1,0 +1,123 @@
+{
+  "generated": "2027-01-01 20:24:21",
+  "sources": [
+    {
+      "source": "free[lemon_clash.yaml]",
+      "kind": "json-config",
+      "count": 66
+    },
+    {
+      "source": "free[pawdroid_sub.txt]",
+      "kind": "share-sub",
+      "count": 9
+    },
+    {
+      "source": "free[ruoshii_clash.yaml]",
+      "kind": "yaml-config",
+      "count": 4364
+    },
+    {
+      "source": "free[ruoshii_v2ray.txt]",
+      "kind": "share-sub",
+      "count": 595
+    },
+    {
+      "source": "free[hulibuld]",
+      "kind": "yaml-config",
+      "count": 39
+    },
+    {
+      "source": "free[freeharbor]",
+      "kind": "yaml-config",
+      "count": 1150
+    },
+    {
+      "source": "free[freeharbor-verified]",
+      "kind": "share-sub",
+      "count": 40
+    },
+    {
+      "source": "free[nodepool]",
+      "kind": "yaml-config",
+      "count": 32
+    }
+  ],
+  "raw": 5307,
+  "deduped": 1400,
+  "tested": 1400,
+  "passed": 28,
+  "kept": 28,
+  "top": [
+    {
+      "name": "10 | 🇺🇸US | 197ms | vless",
+      "delay": 712,
+      "type": "vless",
+      "server": "23.238.36.72",
+      "port": 443
+    },
+    {
+      "name": "波兰 <1MB/s e137cb",
+      "delay": 821,
+      "type": "vless",
+      "server": "95.85.253.199",
+      "port": 443
+    },
+    {
+      "name": "新加坡 1-3MB/s cfbd92",
+      "delay": 1267,
+      "type": "http",
+      "server": "154.26.138.229",
+      "port": 443
+    },
+    {
+      "name": "29 | 🇺🇸US | 504ms | vless",
+      "delay": 1273,
+      "type": "vless",
+      "server": "c67s2.portablesubmarines.com",
+      "port": 443
+    },
+    {
+      "name": "荷兰 1-3MB/s 117e7e",
+      "delay": 1302,
+      "type": "http",
+      "server": "51.15.24.45",
+      "port": 443
+    },
+    {
+      "name": "美国 <1MB/s fdb177",
+      "delay": 1684,
+      "type": "hysteria",
+      "server": "204.202.24.20",
+      "port": 35678
+    },
+    {
+      "name": "03 | 🇺🇸US | 101ms | vless",
+      "delay": 1766,
+      "type": "vless",
+      "server": "bounded-crammed.video-streams.org",
+      "port": 443
+    },
+    {
+      "name": "01 | 🇺🇸US | 67ms | vless",
+      "delay": 1928,
+      "type": "vless",
+      "server": "minimize-evenness.cdn-content.com",
+      "port": 443
+    },
+    {
+      "name": "英国 <1MB/s 078f17",
+      "delay": 2045,
+      "type": "vless",
+      "server": "85.190.233.247",
+      "port": 443
+    },
+    {
+      "name": "14 | 🌐?? | 207ms | vless",
+      "delay": 2194,
+      "type": "vless",
+      "server": "31.70.206.203",
+      "port": 443
+    }
+  ],
+  "output": "sub.yaml"
+}

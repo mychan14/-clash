@@ -1,0 +1,50 @@
+name: Daily Clash Subscription Sync
+
+on:
+  schedule:
+    - cron: '30 1 * * *'   # 09:30 Asia/Shanghai daily
+  workflow_dispatch:       # allow manual trigger
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install YAML runtime
+        run: npm install --no-audit --no-fund
+
+      - name: Download mihomo core
+        run: |
+          curl -fsSL -o mihomo.gz \
+            https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible.gz
+          gunzip -f mihomo.gz
+          chmod +x mihomo-linux-amd64-compatible
+          ./mihomo-linux-amd64-compatible -v
+
+      - name: Fetch, test, merge and build sub.yaml
+        env:
+          OWN_SUB_URLS: ${{ secrets.OWN_SUB_URLS }}
+          MIHOMO_CORE: ${{ github.workspace }}/mihomo-linux-amd64-compatible
+        run: python3 merge_subs.py
+
+      - name: Validate generated config
+        run: ./mihomo-linux-amd64-compatible -t -d . -f sub.yaml
+
+      - name: Commit subscription
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sub.yaml report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update subscription $(date -u +%F' '%H:%M' UTC')"
+            git push
+          fi

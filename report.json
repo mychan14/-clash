@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 14:10:32",
+  "generated": "2027-01-01 14:24:01",
   "sources": [
     {
       "source": "own[api.sub-100.one]",
@@ -65,77 +65,77 @@
   "raw": 4264,
   "deduped": 1400,
   "tested": 1400,
-  "passed": 1338,
+  "passed": 1330,
   "kept": 80,
   "top": [
     {
+      "name": "美国 1-3MB/s ef7a22",
+      "delay": 279,
+      "type": "http",
+      "server": "3.224.225.34",
+      "port": 443
+    },
+    {
       "name": "美国 1-3MB/s dae17f",
-      "delay": 236,
+      "delay": 296,
       "type": "ss",
       "server": "169.197.141.84",
       "port": 443
     },
     {
       "name": "WARP-CF",
-      "delay": 317,
+      "delay": 323,
       "type": "wireguard",
       "server": "162.159.192.9",
       "port": 2408
     },
     {
-      "name": "🇨🇦CA_236|608KB/s|Z001-260618 [a3de170161f9]",
-      "delay": 354,
-      "type": "http",
-      "server": "142.44.210.129",
-      "port": 443
-    },
-    {
       "name": "26 | 🇨🇦CA | 277ms | vless",
-      "delay": 357,
+      "delay": 374,
       "type": "vless",
       "server": "151.101.1.242",
       "port": 443
     },
     {
-      "name": "VLESS-9ms-007",
-      "delay": 385,
-      "type": "vless",
-      "server": "minimize-evenness.cdn-content.com",
-      "port": 443
-    },
-    {
-      "name": "美国 1-3MB/s ef7a22",
-      "delay": 392,
-      "type": "http",
-      "server": "3.224.225.34",
-      "port": 443
-    },
-    {
-      "name": "北美地区+V2CROSS.COM",
-      "delay": 423,
-      "type": "ss",
-      "server": "169.197.141.221",
-      "port": 19999
-    },
-    {
       "name": "10 | 🇺🇸US | 197ms | vless",
-      "delay": 457,
+      "delay": 409,
       "type": "vless",
       "server": "23.238.36.72",
       "port": 443
     },
     {
-      "name": "🇺🇸US_2059|9.0MB/s|R002-260618 [c3dbb088df2e]",
-      "delay": 518,
+      "name": "VLESS-9ms-007",
+      "delay": 436,
+      "type": "vless",
+      "server": "minimize-evenness.cdn-content.com",
+      "port": 443
+    },
+    {
+      "name": "🇺🇸US_37|7.7MB/s|R002-260618 [2031b741041b]",
+      "delay": 511,
       "type": "http",
-      "server": "138.199.35.209",
+      "server": "138.199.35.206",
       "port": 9002
     },
     {
-      "name": "🇺🇸US_2221|7.7MB/s|Z001-260618 [2b7e59ddc74e]",
-      "delay": 532,
+      "name": "🇺🇸US_2195|3.0MB/s|Z001-260618 [787b87b5b46f]",
+      "delay": 522,
       "type": "http",
-      "server": "138.199.35.215",
+      "server": "138.199.35.217",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_2210|8.2MB/s|Z001-260618 [3d59a7251372]",
+      "delay": 536,
+      "type": "http",
+      "server": "138.199.35.201",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸 美国 607",
+      "delay": 536,
+      "type": "http",
+      "server": "138.199.35.209",
       "port": 9002
     }
   ],

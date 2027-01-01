@@ -9,11 +9,8 @@ CORE = os.environ.get('MIHOMO_CORE') or os.path.join(
     BASE, 'mihomo-windows-amd64-compatible.exe' if os.name == 'nt' else 'mihomo-linux-amd64-compatible')
 NODE_HELPER = os.path.join(BASE, 'dump_yaml.js')
 YAML_DUMPER = os.path.join(BASE, 'stringify_yaml.js')
-TEMPLATE_REPO = 'https://github.com/Accademia/Clash_Configuration_Template'
-TEMPLATE_URLS = [
-    'https://raw.githubusercontent.com/Accademia/Clash_Configuration_Template/main/%5BMobile%5D-WhiteList-03-Non.AntiAD.yaml',
-    'https://cdn.jsdelivr.net/gh/Accademia/Clash_Configuration_Template/%5BMobile%5D-WhiteList-03-Non.AntiAD.yaml',
-]
+# 精简双轨模板（国内直连 / 国外代理，无远程 rule-provider 依赖）
+TEMPLATE_FILE = os.path.join(BASE, 'template.yaml')
 OUT = os.path.join(BASE, 'sub.yaml')
 REPORT = os.path.join(BASE, 'report.json')
 # 公开免费源（云端实时抓取，主备链切换）
@@ -35,7 +32,7 @@ PUBLIC_SOURCES = [
 CANDIDATE_CAP = 1400
 TEST_TIMEOUT_MS = 8000
 CONCURRENCY = 64
-MAX_KEEP = 80
+MAX_KEEP = 100
 API_PORT = 19090
 MIXED_PORT = 17890
 # 用真实业务目标校验，避免只通 gstatic/generate_204 的"测速专用"假节点混入
@@ -379,69 +376,34 @@ def test_all(items):
     print('YouTube + Google 双通过', len(verified), '个')
     return verified
 
-def fetch_template():
-    """每次运行实时从上游仓库拉取模板，实现模板自动更新。"""
-    for u in TEMPLATE_URLS:
-        b = curl(u, 30)
-        if len(b) > 50000:
-            return b.decode('utf-8', 'replace'), u
-    raise RuntimeError('模板抓取失败: ' + TEMPLATE_REPO)
+def bandwidth_hint(p, tag=''):
+    """从节点名读取上游带宽标注 (MB/s)；无标注时按来源给保守先验。
+    延迟只反映 RTT，不代表吞吐，因此选节点以带宽标注为主、延迟为辅。"""
+    n = p.get('name', '') or ''
+    m = re.search(r'(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*MB/s', n, re.I)
+    if m: return (float(m.group(1)) + float(m.group(2))) / 2
+    if re.search(r'<\s*1\s*MB/s', n, re.I): return 0.5
+    m = re.search(r'(\d+(?:\.\d+)?)\s*MB/s', n, re.I)
+    if m: return float(m.group(1))
+    if tag.startswith('own'): return 3.0   # 自有订阅优质节点
+    return 1.0                             # 无标注的免费池节点
 
-def build_config(items):
-    """基于 Accademia/Clash_Configuration_Template 注入实测节点，保留原 DNS/规则/策略组结构。"""
-    text, url = fetch_template()
-    tp = os.path.join(BASE, '_tmp_template.yml')
-    with open(tp, 'w', encoding='utf-8') as f:
-        f.write(text)
-    d = yaml_json(tp)
+def build_config(items, fast_names):
+    """套用精简双轨模板，注入实测节点，按带宽分档生成策略组。"""
+    d = yaml_json(TEMPLATE_FILE)
     if not isinstance(d, dict) or not d.get('rules') or not d.get('proxy-groups'):
-        raise RuntimeError('模板解析失败: ' + url)
-    print('  模板已拉取:', url, len(text), 'bytes')
+        raise RuntimeError('模板解析失败: ' + TEMPLATE_FILE)
     names = [p['name'] for p in items]
-    name_set = set(names)
     d['proxies'] = items
-    # 移除模板自带的 example.com 占位订阅，避免客户端请求无效地址
-    d.pop('proxy-providers', None)
-    groups = [g for g in d.get('proxy-groups', []) if isinstance(g, dict)]
-    auto_name = '🚀.实测可用(YouTube)'
-    auto = {'name': auto_name, 'type': 'url-test', 'url': TEST_URL,
-            'interval': 300, 'tolerance': 50, 'proxies': list(names)}
-    groups = [auto] + groups
-    d['proxy-groups'] = groups
-    group_names = {g.get('name') for g in groups}
-    builtins = {'DIRECT', 'REJECT', 'REJECT-DROP', 'PASS'}
-    for g in groups:
-        if g is auto: continue
-        refs = g.get('proxies') or []
-        # 纯直连/分隔占位组保持原样（DNS/NTP/LAN 规则需要）
-        if refs and all((x in builtins or str(x).startswith('____')) for x in refs):
-            continue
-        valid = [x for x in refs if isinstance(x, str) and
-                 (x in group_names or x in builtins or x in name_set)]
-        # 模板自带的空 VPS/中转链 url-test 组（proxies 为空）补齐实测节点，避免策略链失效
-        if g.get('type') in ('url-test', 'fallback', 'load-balance'):
-            valid = [x for x in valid if x != 'DIRECT']
-            if not valid:
-                valid = list(names)
-        elif g.get('type') == 'select':
-            name = g.get('name') or ''
-            # 国内直连/DNS/LAN 等必须走 DIRECT 的组，绝不把自动代理组塞到首位
-            if name == '🇨🇳.<Country>--CN' or '--CN' in name or name == '💻.<Lan>' or \
-               name == '📡.<DNS>--ChinaDNS':
-                valid = ['DIRECT'] + [x for x in valid if x != 'DIRECT']
-            else:
-                # 业务策略组默认首选实测自动组，并移除 DIRECT 防止误选直连
-                valid = [x for x in valid if x != 'DIRECT']
-                valid = [auto_name] + [x for x in valid if x != auto_name]
-        seen = set(valid)
-        for n in names:
-            if n not in seen:
-                valid.append(n); seen.add(n)
-        g['proxies'] = valid
+    fast = [n for n in names if n in fast_names] or list(names)
+    for g in d['proxy-groups']:
+        n = g.get('name')
+        if n == '⚡ 高速自动': g['proxies'] = list(fast)
+        elif n in ('♻️ 全部自动', '🚩 手动切换'): g['proxies'] = list(names)
     yaml_dump(d, OUT)
     header = ('# 合并代理订阅 - merge_subs.py 自动生成\n'
-              '# 模板来源(每次运行自动更新): %s\n'
-              '# 模板文件: [Mobile]-WhiteList-03-Non.AntiAD.yaml\n' % TEMPLATE_REPO)
+              '# 模板: 精简双轨 (国内直连 / 国外代理, 零远程 rule-provider)\n'
+              '# 节点选择: 带宽标注优先 + YouTube/Google 双测 + 自有节点保底\n')
     with open(OUT, 'r', encoding='utf-8') as f:
         body = f.read()
     with open(OUT, 'w', encoding='utf-8') as f:
@@ -491,25 +453,31 @@ def main():
     if not os.path.exists(CORE):
         print('缺少内核', CORE); sys.exit(2)
     results = test_all(cands)
-    ok = [p for p in cands if p['name'] in results]
-    ok.sort(key=lambda p: results[p['name']])
-    # 自有订阅节点优先保底，避免被延迟更低的批量免费节点挤出
     tag_by_name = {}
     for tag, b in buckets:
         for p in b:
             tag_by_name.setdefault(p['name'], tag)
-    keep = [p for p in ok if tag_by_name.get(p['name'], '').startswith('own')][:MAX_KEEP]
+    # 选节点标准：带宽标注优先（决定实际吞吐），同档再看延迟；自有订阅节点保底
+    hint = {p['name']: bandwidth_hint(p, tag_by_name.get(p['name'], '')) for p in cands}
+    ok = [p for p in cands if p['name'] in results]
+    ok.sort(key=lambda p: (-hint[p['name']], results[p['name']]))
+    own = [p for p in ok if tag_by_name.get(p['name'], '').startswith('own')]
+    keep = own[:MAX_KEEP]
     for p in ok:
         if len(keep) >= MAX_KEEP: break
         if p not in keep: keep.append(p)
+    fast_names = {p['name'] for p in keep if hint.get(p['name'], 0) >= 3}
     print('通过测试', len(ok), '保留', len(keep),
-          '其中自有节点', sum(1 for p in keep if tag_by_name.get(p['name'], '').startswith('own')))
-    if keep: print('最快 5 个:', [(p['name'][:28], results[p['name']]) for p in keep[:5]])
-    build_config(keep)
+          '其中自有节点', len([p for p in keep if tag_by_name.get(p['name'], '').startswith('own')]),
+          '高速节点(>=3MB/s 标注)', len(fast_names))
+    if keep: print('优先 5 个:', [(p['name'][:30], '%.1fMB/s' % hint[p['name']],
+                                  results[p['name']]) for p in keep[:5]])
+    build_config(keep, fast_names)
     rep = {'generated': time.strftime('%Y-%m-%d %H:%M:%S'), 'sources': stats,
            'raw': len(allp), 'deduped': len(cands), 'tested': len(cands),
-           'passed': len(ok), 'kept': len(keep),
-           'top': [{'name': p['name'], 'delay': results[p['name']], 'type': p['type'],
+           'passed': len(ok), 'kept': len(keep), 'fast': len(fast_names),
+           'top': [{'name': p['name'], 'delay': results[p['name']],
+                    'mbps_hint': hint[p['name']], 'type': p['type'],
                     'server': p['server'], 'port': p['port']} for p in keep[:10]],
            'output': OUT}
     json.dump(rep, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

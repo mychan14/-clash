@@ -1,0 +1,102 @@
+# 精简双轨配置模板
+# 参考自有订阅 (Option 1B 双轨架构) 分流思路重写：国内直连 / 国外代理，零远程 rule-provider 依赖。
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+geodata-loader: standard
+geodata-mode: true
+profile:
+  store-selected: true
+dns:
+  enable: true
+  listen: 127.0.0.1:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  use-hosts: true
+  use-system-hosts: false
+  respect-rules: true
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  direct-nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+  direct-nameserver-follow-policy: true
+  nameserver:
+    - https://doh.pub/dns-query
+    - https://dns.alidns.com/dns-query
+    - https://1.1.1.1/dns-query#🌐 代理选择
+    - https://8.8.8.8/dns-query#🌐 代理选择
+  nameserver-policy:
+    geosite:cn,private,apple:
+      - https://doh.pub/dns-query
+      - https://dns.alidns.com/dns-query
+  fake-ip-filter:
+    - '+.lan'
+    - '+.local'
+    - '+.arpa'
+    - '+.localhost'
+    - localhost
+    - '+.msftconnecttest.com'
+    - '+.msftncsi.com'
+    - captive.apple.com
+    - 'time.*.com'
+    - 'time.*.apple.com'
+    - time.windows.com
+    - '*.ntp.org.cn'
+    - cn.ntp.org.cn
+    - '+.pool.ntp.org'
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+proxies: []
+proxy-groups:
+  - name: 🌐 代理选择
+    type: select
+    proxies: [⚡ 高速自动, ♻️ 全部自动, 🚩 手动切换, DIRECT]
+  - name: ⚡ 高速自动
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies: []
+  - name: ♻️ 全部自动
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+    proxies: []
+  - name: 🚩 手动切换
+    type: select
+    proxies: []
+  - name: 🇨🇳 国内直连
+    type: select
+    proxies: [DIRECT, 🌐 代理选择]
+  - name: 🛑 广告拦截
+    type: select
+    proxies: [REJECT, DIRECT, 🌐 代理选择]
+rules:
+  - DOMAIN,subhub.tsmoe.com,DIRECT
+  - DOMAIN,subhubb.tsmoe.com,DIRECT
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  - GEOSITE,category-ads-all,🛑 广告拦截
+  - GEOSITE,cn,🇨🇳 国内直连
+  - GEOIP,CN,🇨🇳 国内直连,no-resolve
+  - MATCH,🌐 代理选择

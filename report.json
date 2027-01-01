@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 13:18:04",
+  "generated": "2027-01-01 13:52:53",
   "sources": [
     {
       "source": "own[api.sub-100.one]",
@@ -19,7 +19,7 @@
     {
       "source": "free[lemon_clash.yaml]",
       "kind": "json-config",
-      "count": 66
+      "count": 74
     },
     {
       "source": "free[pawdroid_sub.txt]",
@@ -57,80 +57,80 @@
       "count": 32
     }
   ],
-  "raw": 4201,
+  "raw": 4209,
   "deduped": 1400,
   "tested": 1400,
-  "passed": 1319,
+  "passed": 1334,
   "kept": 80,
   "top": [
     {
-      "name": "🇺🇸US_623|1.6MB/s|A004-260618 [c1091b303803]",
-      "delay": 22,
+      "name": "🇯🇵 免费-日本5-Ver.9",
+      "delay": 662,
+      "type": "vmess",
+      "server": "cw3zw31-g01.jp05-h6-vm0.entry.fr0528.art",
+      "port": 46482
+    },
+    {
+      "name": "🇯🇵 免费-日本7-Ver.2",
+      "delay": 736,
+      "type": "vmess",
+      "server": "uwfwf81-g01.jp07-sh-vm0.entry.fr0528.art",
+      "port": 28783
+    },
+    {
+      "name": "🇯🇵 免费-日本4-Ver.8",
+      "delay": 790,
+      "type": "vmess",
+      "server": "rzizfhc-g01.jp04-1d-vm0.entry.fr0528.art",
+      "port": 444
+    },
+    {
+      "name": "🇯🇵 免费-日本6-Ver.8",
+      "delay": 794,
+      "type": "vmess",
+      "server": "czuwf3m-g01.jp06-jz-vm0.entry.fr0528.art",
+      "port": 28783
+    },
+    {
+      "name": "🇯🇵 免费-日本3-Ver.7",
+      "delay": 941,
+      "type": "vmess",
+      "server": "rruzg6c-g01.jp03-j7-vm0.entry.fr0528.art",
+      "port": 21581
+    },
+    {
+      "name": "🇯🇵 免费-日本1-Ver.7",
+      "delay": 1083,
+      "type": "vmess",
+      "server": "dzuf781-g01.jp01-nn-vm0.entry.fr0528.art",
+      "port": 21581
+    },
+    {
+      "name": "🇺🇸US_339|1.4MB/s|A004-260618 [d6e76231a30e]",
+      "delay": 198,
       "type": "ss",
-      "server": "173.232.182.45",
+      "server": "38.83.114.26",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_624|1.9MB/s|A004-260618 [18c2446e8252]",
-      "delay": 22,
+      "name": "🇺🇸US_799|1.4MB/s|F003-260618 [e2012969680a]",
+      "delay": 202,
       "type": "ss",
-      "server": "173.232.182.162",
-      "port": 19999
-    },
-    {
-      "name": "🇺🇸US_353|1.0MB/s|A004-260618 [c5b00ef992c9]",
-      "delay": 23,
-      "type": "ss",
-      "server": "173.232.182.36",
-      "port": 19999
-    },
-    {
-      "name": "🇺🇸US_398|1.8MB/s|F003-260618 [f7fd68a5aa06]",
-      "delay": 23,
-      "type": "ss",
-      "server": "173.232.182.117",
-      "port": 19999
-    },
-    {
-      "name": "🇺🇸US_416|1.9MB/s|F003-260618 [344ba7111563]",
-      "delay": 24,
-      "type": "ss",
-      "server": "173.232.182.9",
-      "port": 19999
-    },
-    {
-      "name": "🇺🇸US_239|1.6MB/s|A001-260618 [34dbdd13d873]",
-      "delay": 24,
-      "type": "ss",
-      "server": "167.88.62.68",
+      "server": "68.67.199.90",
       "port": 19999
     },
     {
       "name": "🇺🇸US_318|2.1MB/s|A004-260618 [db02a31751d4]",
-      "delay": 24,
+      "delay": 207,
       "type": "ss",
       "server": "167.88.62.7",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_1776|1.9MB/s|A004-260618 [4c5a3671ffec]",
-      "delay": 24,
+      "name": "🇺🇸US_335|1.4MB/s|A004-260618 [21769bd0ae94]",
+      "delay": 207,
       "type": "ss",
-      "server": "173.232.182.126",
-      "port": 19999
-    },
-    {
-      "name": "🇺🇸US_1319|2.0MB/s|B007-260618 [ee160b718d27]",
-      "delay": 24,
-      "type": "ss",
-      "server": "173.232.182.81",
-      "port": 19999
-    },
-    {
-      "name": "🇺🇸US_2137|2.0MB/s|M003-260806 [e17ff2a82dac]",
-      "delay": 24,
-      "type": "ss",
-      "server": "38.68.134.232",
+      "server": "38.22.17.112",
       "port": 19999
     }
   ],

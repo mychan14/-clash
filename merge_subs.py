@@ -424,9 +424,15 @@ def build_config(items):
             if not valid:
                 valid = list(names)
         elif g.get('type') == 'select':
-            # 业务策略组默认首选实测自动组，并移除 DIRECT 防止误选直连
-            valid = [x for x in valid if x != 'DIRECT']
-            valid = [auto_name] + [x for x in valid if x != auto_name]
+            name = g.get('name') or ''
+            # 国内直连/DNS/LAN 等必须走 DIRECT 的组，绝不把自动代理组塞到首位
+            if name == '🇨🇳.<Country>--CN' or '--CN' in name or name == '💻.<Lan>' or \
+               name == '📡.<DNS>--ChinaDNS':
+                valid = ['DIRECT'] + [x for x in valid if x != 'DIRECT']
+            else:
+                # 业务策略组默认首选实测自动组，并移除 DIRECT 防止误选直连
+                valid = [x for x in valid if x != 'DIRECT']
+                valid = [auto_name] + [x for x in valid if x != auto_name]
         seen = set(valid)
         for n in names:
             if n not in seen:

@@ -27,7 +27,7 @@ jobs:
           curl -fsSL -o mihomo.gz \
             https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz
           gunzip -f mihomo.gz
-          mv mihomo-linux-amd64-compatible-v1.19.36 mihomo-linux-amd64-compatible
+          mv mihomo mihomo-linux-amd64-compatible
           chmod +x mihomo-linux-amd64-compatible
           ./mihomo-linux-amd64-compatible -v
 

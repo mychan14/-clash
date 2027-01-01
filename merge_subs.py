@@ -232,22 +232,30 @@ def collect():
             return len(s)
         except Exception as e:
             print('  !', tag, e); return 0
-    # 1) 自有订阅（GitHub Actions Secret: OWN_SUB_URLS / MINE，支持 URL、分享链接或整段订阅内容）
+    # 1) 自有订阅（GitHub Actions Secret: OWN_SUB_URLS / MINE）
+    #    支持同一 Secret 内混排：http(s) 订阅 URL、分享链接、以及整段 YAML/base64 订阅内容
     raw_own = os.environ.get('OWN_SUB_URLS', '').lstrip('\ufeff').strip()
-    tokens = [t.strip(' "\'`\r\n') for t in re.split(r'[\s,;]+', raw_own)]
-    tokens = [t for t in tokens if t]
     schemes = ('http://', 'https://', 'vmess://', 'vless://', 'ss://', 'trojan://',
                'hysteria2://', 'hy2://', 'tuic://')
-    own_urls = [t for t in tokens if t.startswith(schemes)]
-    print('自有订阅 URL:', len(own_urls))
+    own_urls, inline_lines = [], []
+    for line in raw_own.splitlines():
+        s = line.strip()
+        if not s: continue
+        if s.startswith(schemes):
+            for tok in re.split(r'[\s,;]+', s):
+                tok = tok.strip(' "\'`\r\n')
+                if tok.startswith(schemes): own_urls.append(tok)
+        else:
+            inline_lines.append(line)
+    http_urls = [u for u in own_urls if u.startswith(('http://', 'https://'))]
     inline_shares = [u for u in own_urls if not u.startswith(('http://', 'https://'))]
-    if inline_shares:
-        sources.append(('own[inline-share]', '\n'.join(inline_shares)))
-        print('  + 载入自有分享链接', len(inline_shares))
-    for u in own_urls:
-        if not u.startswith(('http://', 'https://')): continue
+    print('自有订阅 URL:', len(http_urls), '内联节点:', len(inline_shares) + (1 if inline_lines else 0))
+    for u in http_urls:
         host = urllib.parse.urlsplit(u).netloc
-        if 'githubusercontent.com' in host and 'Accademia' in u:
+        # 跳过模板仓库与自建订阅回环，避免自吞上一版配置
+        if ('githubusercontent.com' in host and 'Accademia' in u) or \
+           ('mychan14/-clash' in u) or ('merged-clash-subscription.app.workbuddy.host' in host):
+            print('  = 跳过回环/模板自有链接', host)
             continue
         b = curl(u, 25)
         if len(b) > 60:
@@ -255,9 +263,10 @@ def collect():
             print('  + 抓取自有订阅', host, len(b))
         else:
             print('  - 自有订阅不可达', host)
-    if not own_urls and len(raw_own) > 40:
-        sources.append(('own[inline-sub]', raw_own))
-        print('  + 载入自有订阅内容', len(raw_own), 'bytes')
+    inline_text = '\n'.join(inline_lines + inline_shares)
+    if inline_text.strip():
+        sources.append(('own[inline-sub]', inline_text))
+        print('  + 载入自有内联节点', len(inline_text), 'bytes')
     # 2) 公开免费源（实时现抓，主备链自动切换）
     for fn, urls in PUBLIC_SOURCES:
         for u in urls:

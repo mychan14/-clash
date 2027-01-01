@@ -228,11 +228,20 @@ def collect():
             return len(s)
         except Exception as e:
             print('  !', tag, e); return 0
-    # 1) 自有订阅（由 GitHub Actions Secrets: OWN_SUB_URLS 注入，每行/逗号分隔；可为空）
-    raw_own = os.environ.get('OWN_SUB_URLS', '')
-    own_urls = [u.strip() for u in re.split(r'[\s,]+', raw_own) if u.strip().startswith(('http://', 'https://'))]
+    # 1) 自有订阅（GitHub Actions Secret: OWN_SUB_URLS / MINE，支持 URL、分享链接或整段订阅内容）
+    raw_own = os.environ.get('OWN_SUB_URLS', '').lstrip('\ufeff').strip()
+    tokens = [t.strip(' "\'`\r\n') for t in re.split(r'[\s,;]+', raw_own)]
+    tokens = [t for t in tokens if t]
+    schemes = ('http://', 'https://', 'vmess://', 'vless://', 'ss://', 'trojan://',
+               'hysteria2://', 'hy2://', 'tuic://')
+    own_urls = [t for t in tokens if t.startswith(schemes)]
     print('自有订阅 URL:', len(own_urls))
+    inline_shares = [u for u in own_urls if not u.startswith(('http://', 'https://'))]
+    if inline_shares:
+        sources.append(('own[inline-share]', '\n'.join(inline_shares)))
+        print('  + 载入自有分享链接', len(inline_shares))
     for u in own_urls:
+        if not u.startswith(('http://', 'https://')): continue
         host = urllib.parse.urlsplit(u).netloc
         if 'githubusercontent.com' in host and 'Accademia' in u:
             continue
@@ -242,6 +251,9 @@ def collect():
             print('  + 抓取自有订阅', host, len(b))
         else:
             print('  - 自有订阅不可达', host)
+    if not own_urls and len(raw_own) > 40:
+        sources.append(('own[inline-sub]', raw_own))
+        print('  + 载入自有订阅内容', len(raw_own), 'bytes')
     # 2) 公开免费源（实时现抓，主备链自动切换）
     for fn, urls in PUBLIC_SOURCES:
         for u in urls:

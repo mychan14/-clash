@@ -35,7 +35,9 @@ jobs:
         env:
           OWN_SUB_URLS: ${{ secrets.OWN_SUB_URLS || secrets.MINE }}
           MIHOMO_CORE: ${{ github.workspace }}/mihomo-linux-amd64-compatible
-        run: python3 merge_subs.py
+        run: |
+          python3 -c "import os; s=os.environ.get('OWN_SUB_URLS',''); print('SECRET_LEN=',len(s),'HAS_SCHEME=', '://' in s)"
+          python3 merge_subs.py
 
       - name: Validate generated config
         run: ./mihomo-linux-amd64-compatible -t -d . -f sub.yaml

@@ -33,12 +33,16 @@ PUBLIC_SOURCES = [
     ]),
 ]
 CANDIDATE_CAP = 1400
-TEST_TIMEOUT_MS = 4000
-CONCURRENCY = 48
+TEST_TIMEOUT_MS = 8000
+CONCURRENCY = 64
 MAX_KEEP = 80
 API_PORT = 19090
 MIXED_PORT = 17890
-TEST_URL = 'http://www.gstatic.com/generate_204'
+# 用真实业务目标校验，避免只通 gstatic/generate_204 的"测速专用"假节点混入
+TEST_URL = 'https://www.youtube.com'
+TEST_EXPECTED = 200
+VERIFY_URL = 'https://www.google.com'
+VERIFY_EXPECTED = 200
 # 线上定时更新的公开精选源（实时抓取，不落盘，随每日任务自动保鲜）
 EXTRA_SOURCES = [
     ('hulibuld', [
@@ -321,10 +325,11 @@ def api_get(path, timeout=8):
             return json.loads(r.read())
     except Exception: return None
 
-def test_one(item):
+def test_one(item, url=TEST_URL, expected=TEST_EXPECTED, timeout=TEST_TIMEOUT_MS):
     name = item['name']
     q = urllib.parse.quote(name, safe='')
-    r = api_get('/proxies/%s/delay?timeout=%d&url=%s&expected=204' % (q, TEST_TIMEOUT_MS, urllib.parse.quote(TEST_URL, safe='')), TEST_TIMEOUT_MS/1000 + 4)
+    r = api_get('/proxies/%s/delay?timeout=%d&url=%s&expected=%d' % (
+        q, timeout, urllib.parse.quote(url, safe=''), expected), timeout / 1000 + 4)
     if isinstance(r, dict) and isinstance(r.get('delay'), int) and r['delay'] >= 0:
         return name, r['delay']
     return name, None
@@ -349,10 +354,21 @@ def test_all(items):
             if d is not None: results[n] = d
             done += 1
             if done % 200 == 0: print('  进度', done, '/', len(items), '通过', len(results), '耗时 %.0fs' % (time.time()-t0))
+    print('YouTube 复测通过', len(results), '个，继续 Google 复核...')
+    passed_items = [p for p in items if p['name'] in results]
+    verified = {}
+    if passed_items:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=CONCURRENCY) as ex:
+            futs = {ex.submit(test_one, p, VERIFY_URL, VERIFY_EXPECTED, TEST_TIMEOUT_MS): p
+                    for p in passed_items}
+            for f in concurrent.futures.as_completed(futs):
+                n, d = f.result()
+                if d is not None: verified[n] = results[n]
     proc.terminate()
     try: proc.wait(timeout=5)
     except Exception: proc.kill()
-    return results
+    print('YouTube + Google 双通过', len(verified), '个')
+    return verified
 
 def fetch_template():
     """每次运行实时从上游仓库拉取模板，实现模板自动更新。"""
@@ -378,18 +394,30 @@ def build_config(items):
     # 移除模板自带的 example.com 占位订阅，避免客户端请求无效地址
     d.pop('proxy-providers', None)
     groups = [g for g in d.get('proxy-groups', []) if isinstance(g, dict)]
+    auto_name = '🚀.实测可用(YouTube)'
+    auto = {'name': auto_name, 'type': 'url-test', 'url': TEST_URL,
+            'interval': 300, 'tolerance': 50, 'proxies': list(names)}
+    groups = [auto] + groups
+    d['proxy-groups'] = groups
     group_names = {g.get('name') for g in groups}
     builtins = {'DIRECT', 'REJECT', 'REJECT-DROP', 'PASS'}
     for g in groups:
+        if g is auto: continue
         refs = g.get('proxies') or []
-        # 纯直连/分隔占位组保持原样
-        if not refs or all((x in builtins or str(x).startswith('____')) for x in refs):
+        # 纯直连/分隔占位组保持原样（DNS/NTP/LAN 规则需要）
+        if refs and all((x in builtins or str(x).startswith('____')) for x in refs):
             continue
         valid = [x for x in refs if isinstance(x, str) and
                  (x in group_names or x in builtins or x in name_set)]
-        # url-test / fallback 中移除 DIRECT，防止测速选出直连导致绕过代理
+        # 模板自带的空 VPS/中转链 url-test 组（proxies 为空）补齐实测节点，避免策略链失效
         if g.get('type') in ('url-test', 'fallback', 'load-balance'):
             valid = [x for x in valid if x != 'DIRECT']
+            if not valid:
+                valid = list(names)
+        elif g.get('type') == 'select':
+            # 业务策略组默认首选实测自动组，并移除 DIRECT 防止误选直连
+            valid = [x for x in valid if x != 'DIRECT']
+            valid = [auto_name] + [x for x in valid if x != auto_name]
         seen = set(valid)
         for n in names:
             if n not in seen:
@@ -450,8 +478,17 @@ def main():
     results = test_all(cands)
     ok = [p for p in cands if p['name'] in results]
     ok.sort(key=lambda p: results[p['name']])
-    keep = ok[:MAX_KEEP]
-    print('通过测试', len(ok), '保留', len(keep))
+    # 自有订阅节点优先保底，避免被延迟更低的批量免费节点挤出
+    tag_by_name = {}
+    for tag, b in buckets:
+        for p in b:
+            tag_by_name.setdefault(p['name'], tag)
+    keep = [p for p in ok if tag_by_name.get(p['name'], '').startswith('own')][:MAX_KEEP]
+    for p in ok:
+        if len(keep) >= MAX_KEEP: break
+        if p not in keep: keep.append(p)
+    print('通过测试', len(ok), '保留', len(keep),
+          '其中自有节点', sum(1 for p in keep if tag_by_name.get(p['name'], '').startswith('own')))
     if keep: print('最快 5 个:', [(p['name'][:28], results[p['name']]) for p in keep[:5]])
     build_config(keep)
     rep = {'generated': time.strftime('%Y-%m-%d %H:%M:%S'), 'sources': stats,

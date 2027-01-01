@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 13:52:53",
+  "generated": "2027-01-01 14:08:31",
   "sources": [
     {
       "source": "own[api.sub-100.one]",
@@ -17,6 +17,11 @@
       "count": 1
     },
     {
+      "source": "own[inline-sub]",
+      "kind": "yaml-config",
+      "count": 40
+    },
+    {
       "source": "free[lemon_clash.yaml]",
       "kind": "json-config",
       "count": 74
@@ -24,7 +29,7 @@
     {
       "source": "free[pawdroid_sub.txt]",
       "kind": "share-sub",
-      "count": 6
+      "count": 5
     },
     {
       "source": "free[ruoshii_clash.yaml]",
@@ -57,81 +62,81 @@
       "count": 32
     }
   ],
-  "raw": 4209,
+  "raw": 4248,
   "deduped": 1400,
   "tested": 1400,
-  "passed": 1334,
+  "passed": 1331,
   "kept": 80,
   "top": [
     {
-      "name": "🇯🇵 免费-日本5-Ver.9",
-      "delay": 662,
-      "type": "vmess",
-      "server": "cw3zw31-g01.jp05-h6-vm0.entry.fr0528.art",
-      "port": 46482
-    },
-    {
-      "name": "🇯🇵 免费-日本7-Ver.2",
-      "delay": 736,
-      "type": "vmess",
-      "server": "uwfwf81-g01.jp07-sh-vm0.entry.fr0528.art",
-      "port": 28783
-    },
-    {
-      "name": "🇯🇵 免费-日本4-Ver.8",
-      "delay": 790,
-      "type": "vmess",
-      "server": "rzizfhc-g01.jp04-1d-vm0.entry.fr0528.art",
-      "port": 444
-    },
-    {
-      "name": "🇯🇵 免费-日本6-Ver.8",
-      "delay": 794,
-      "type": "vmess",
-      "server": "czuwf3m-g01.jp06-jz-vm0.entry.fr0528.art",
-      "port": 28783
-    },
-    {
-      "name": "🇯🇵 免费-日本3-Ver.7",
-      "delay": 941,
-      "type": "vmess",
-      "server": "rruzg6c-g01.jp03-j7-vm0.entry.fr0528.art",
-      "port": 21581
-    },
-    {
-      "name": "🇯🇵 免费-日本1-Ver.7",
-      "delay": 1083,
-      "type": "vmess",
-      "server": "dzuf781-g01.jp01-nn-vm0.entry.fr0528.art",
-      "port": 21581
-    },
-    {
-      "name": "🇺🇸US_339|1.4MB/s|A004-260618 [d6e76231a30e]",
-      "delay": 198,
+      "name": "美国 1-3MB/s dae17f",
+      "delay": 258,
       "type": "ss",
-      "server": "38.83.114.26",
-      "port": 19999
+      "server": "169.197.141.84",
+      "port": 443
     },
     {
-      "name": "🇺🇸US_799|1.4MB/s|F003-260618 [e2012969680a]",
-      "delay": 202,
-      "type": "ss",
-      "server": "68.67.199.90",
-      "port": 19999
+      "name": "美国 1-3MB/s ef7a22",
+      "delay": 331,
+      "type": "http",
+      "server": "3.224.225.34",
+      "port": 443
     },
     {
-      "name": "🇺🇸US_318|2.1MB/s|A004-260618 [db02a31751d4]",
-      "delay": 207,
-      "type": "ss",
-      "server": "167.88.62.7",
-      "port": 19999
+      "name": "WARP-CF",
+      "delay": 377,
+      "type": "wireguard",
+      "server": "162.159.192.9",
+      "port": 2408
     },
     {
-      "name": "🇺🇸US_335|1.4MB/s|A004-260618 [21769bd0ae94]",
-      "delay": 207,
-      "type": "ss",
-      "server": "38.22.17.112",
-      "port": 19999
+      "name": "26 | 🇨🇦CA | 277ms | vless",
+      "delay": 384,
+      "type": "vless",
+      "server": "151.101.1.242",
+      "port": 443
+    },
+    {
+      "name": "🇺🇸 美国 608",
+      "delay": 536,
+      "type": "http",
+      "server": "138.199.35.215",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_108|9.6MB/s|R002-260618 [712a67040d3e]",
+      "delay": 539,
+      "type": "http",
+      "server": "138.199.35.206",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_2183|5.9MB/s|R002-260618 [46f138140335]",
+      "delay": 549,
+      "type": "http",
+      "server": "138.199.35.198",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_2148|2.5MB/s [d4a1bf05a3c6]",
+      "delay": 554,
+      "type": "http",
+      "server": "138.199.35.200",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_2059|9.0MB/s|R002-260618 [c3dbb088df2e]",
+      "delay": 558,
+      "type": "http",
+      "server": "138.199.35.209",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸 美国 597",
+      "delay": 559,
+      "type": "http",
+      "server": "138.199.35.202",
+      "port": 9002
     }
   ],
   "output": "/home/runner/work/-clash/-clash/sub.yaml"

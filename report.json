@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 20:24:21",
+  "generated": "2027-01-01 12:46:01",
   "sources": [
     {
       "source": "free[lemon_clash.yaml]",
@@ -29,7 +29,7 @@
     {
       "source": "free[freeharbor]",
       "kind": "yaml-config",
-      "count": 1150
+      "count": 40
     },
     {
       "source": "free[freeharbor-verified]",
@@ -42,82 +42,82 @@
       "count": 32
     }
   ],
-  "raw": 5307,
+  "raw": 4197,
   "deduped": 1400,
   "tested": 1400,
-  "passed": 28,
-  "kept": 28,
+  "passed": 1321,
+  "kept": 80,
   "top": [
     {
-      "name": "10 | 🇺🇸US | 197ms | vless",
-      "delay": 712,
-      "type": "vless",
-      "server": "23.238.36.72",
-      "port": 443
+      "name": "🇺🇸US_2361|1.3MB/s|M003-260806 [cb19a96f505a]",
+      "delay": 19,
+      "type": "ss",
+      "server": "162.251.61.184",
+      "port": 19999
     },
     {
-      "name": "波兰 <1MB/s e137cb",
-      "delay": 821,
-      "type": "vless",
-      "server": "95.85.253.199",
-      "port": 443
+      "name": "🇺🇸US_851|1.3MB/s|A004-260618 [3b77ae531603]",
+      "delay": 19,
+      "type": "ss",
+      "server": "216.106.178.251",
+      "port": 19999
     },
     {
-      "name": "新加坡 1-3MB/s cfbd92",
-      "delay": 1267,
-      "type": "http",
-      "server": "154.26.138.229",
-      "port": 443
+      "name": "🇺🇸US_3|1.4MB/s|B007-260618 [6984b460cf2a]",
+      "delay": 19,
+      "type": "ss",
+      "server": "216.106.178.169",
+      "port": 19999
     },
     {
-      "name": "29 | 🇺🇸US | 504ms | vless",
-      "delay": 1273,
-      "type": "vless",
-      "server": "c67s2.portablesubmarines.com",
-      "port": 443
+      "name": "🇺🇸US_691|1.3MB/s|A004-260618 [bba9cba46a20]",
+      "delay": 19,
+      "type": "ss",
+      "server": "38.114.121.152",
+      "port": 19999
     },
     {
-      "name": "荷兰 1-3MB/s 117e7e",
-      "delay": 1302,
-      "type": "http",
-      "server": "51.15.24.45",
-      "port": 443
+      "name": "🇺🇸US_2600|1.3MB/s|M003-260806 [39a0dbd61e02]",
+      "delay": 19,
+      "type": "ss",
+      "server": "216.152.155.73",
+      "port": 19999
     },
     {
-      "name": "美国 <1MB/s fdb177",
-      "delay": 1684,
-      "type": "hysteria",
-      "server": "204.202.24.20",
-      "port": 35678
+      "name": "🇺🇸US_860|1.4MB/s|A004-260618 [50e0ee2cc693]",
+      "delay": 20,
+      "type": "ss",
+      "server": "67.220.73.147",
+      "port": 19999
     },
     {
-      "name": "03 | 🇺🇸US | 101ms | vless",
-      "delay": 1766,
-      "type": "vless",
-      "server": "bounded-crammed.video-streams.org",
-      "port": 443
+      "name": "🇺🇸US_840|1.3MB/s|A004-260618 [d94b38ad7f4e]",
+      "delay": 20,
+      "type": "ss",
+      "server": "38.128.66.106",
+      "port": 19999
     },
     {
-      "name": "01 | 🇺🇸US | 67ms | vless",
-      "delay": 1928,
-      "type": "vless",
-      "server": "minimize-evenness.cdn-content.com",
-      "port": 443
+      "name": "🇺🇸US_464|1.2MB/s|F003-260618 [f8060dc1adde]",
+      "delay": 20,
+      "type": "ss",
+      "server": "38.114.121.29",
+      "port": 19999
     },
     {
-      "name": "英国 <1MB/s 078f17",
-      "delay": 2045,
-      "type": "vless",
-      "server": "85.190.233.247",
-      "port": 443
+      "name": "🇺🇸US_2086|1.1MB/s|A004-260618 [c4815dfaa498]",
+      "delay": 20,
+      "type": "ss",
+      "server": "216.152.155.212",
+      "port": 19999
     },
     {
-      "name": "14 | 🌐?? | 207ms | vless",
-      "delay": 2194,
-      "type": "vless",
-      "server": "31.70.206.203",
-      "port": 443
+      "name": "🇺🇸US_685|1.2MB/s|A004-260618 [1bf40fb33b1c]",
+      "delay": 20,
+      "type": "ss",
+      "server": "162.251.60.25",
+      "port": 19999
     }
   ],
-  "output": "sub.yaml"
+  "output": "/home/runner/work/-clash/-clash/sub.yaml"
 }

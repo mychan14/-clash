@@ -33,7 +33,7 @@ jobs:
 
       - name: Fetch, test, merge and build sub.yaml
         env:
-          OWN_SUB_URLS: ${{ secrets.OWN_SUB_URLS }}
+          OWN_SUB_URLS: ${{ secrets.OWN_SUB_URLS || secrets.MINE }}
           MIHOMO_CORE: ${{ github.workspace }}/mihomo-linux-amd64-compatible
         run: python3 merge_subs.py
 
@@ -48,7 +48,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore: update subscription $(date -u +%F' '%H:%M' UTC')"
             git push
+          fi
 
       - name: Purge jsDelivr cache
         run: curl -fsS --max-time 20 "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/sub.yaml" || true
-          fi

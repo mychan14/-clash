@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 12:58:24",
+  "generated": "2027-01-01 13:00:00",
   "sources": [
     {
       "source": "free[lemon_clash.yaml]",
@@ -45,77 +45,77 @@
   "raw": 4197,
   "deduped": 1400,
   "tested": 1400,
-  "passed": 1310,
+  "passed": 1313,
   "kept": 80,
   "top": [
     {
-      "name": "🇺🇸US_152|1.2MB/s|B007-260618 [0bfad75a3202]",
-      "delay": 7,
+      "name": "🇺🇸US_1585|1.3MB/s|A004-260618 [b64b9fd9cc61]",
+      "delay": 19,
       "type": "ss",
-      "server": "45.86.51.18",
+      "server": "38.114.121.35",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_796|976KB/s|F003-260618 [b0be9aa47759]",
-      "delay": 7,
+      "name": "🇺🇸US_1220|873KB/s|A004-260618 [35300e0a65af]",
+      "delay": 20,
       "type": "ss",
-      "server": "172.111.38.48",
+      "server": "38.64.138.45",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_2508|1.2MB/s|M003-260806 [9b6604bc36b0]",
-      "delay": 7,
+      "name": "🇺🇸US_2499|1.3MB/s|A004-260618 [33f3b1ecd8e9]",
+      "delay": 20,
       "type": "ss",
-      "server": "142.202.49.75",
+      "server": "162.251.60.44",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_736|1.1MB/s|A004-260618 [a087d3ab6e75]",
-      "delay": 7,
+      "name": "🇺🇸US_1928|1.4MB/s|A004-260618 [76232ea4627a]",
+      "delay": 20,
       "type": "ss",
-      "server": "67.220.95.143",
+      "server": "162.251.61.199",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_395|1.2MB/s|F003-260618 [a8a9490fbad5]",
-      "delay": 7,
+      "name": "🇺🇸US_843|1.3MB/s|A004-260618 [934905e88b3a]",
+      "delay": 21,
       "type": "ss",
-      "server": "67.220.95.70",
+      "server": "38.114.121.5",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_713|792KB/s|A004-260618 [5d5a55f7cd30]",
-      "delay": 8,
+      "name": "🇺🇸US_2361|1.3MB/s|M003-260806 [cb19a96f505a]",
+      "delay": 22,
       "type": "ss",
-      "server": "172.111.38.151",
+      "server": "162.251.61.184",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_486|1.2MB/s|F003-260618 [011f04a04f47]",
-      "delay": 8,
+      "name": "🇺🇸US_2811|771KB/s|A004-260618 [d55877aa7058]",
+      "delay": 22,
       "type": "ss",
-      "server": "216.106.176.197",
+      "server": "38.128.66.237",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_2500|1.2MB/s|A004-260618 [dd8ddebdd289]",
-      "delay": 8,
+      "name": "🇺🇸US_682|1.3MB/s|A004-260618 [f51bc73f5ec7]",
+      "delay": 22,
       "type": "ss",
-      "server": "216.106.176.28",
+      "server": "162.251.61.205",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_2135|1.2MB/s|M003-260806 [d0eded88f55c]",
-      "delay": 8,
+      "name": "🇺🇸US_2481|1007KB/s|M003-260806 [f9402eb56efc]",
+      "delay": 22,
       "type": "ss",
-      "server": "142.202.49.74",
+      "server": "162.251.61.151",
       "port": 19999
     },
     {
-      "name": "🇺🇸US_441|1.2MB/s|F003-260618 [487c342daf10]",
-      "delay": 8,
+      "name": "🇺🇸US_1032|1.4MB/s|A004-260618 [6039a1bc1e5a]",
+      "delay": 22,
       "type": "ss",
-      "server": "172.111.38.241",
+      "server": "38.64.138.190",
       "port": 19999
     }
   ],

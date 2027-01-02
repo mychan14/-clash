@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01 14:47:06",
+  "generated": "2027-01-02 07:57:45",
   "sources": [
     {
       "source": "own[api.sub-100.one]",
@@ -24,32 +24,32 @@
     {
       "source": "free[lemon_clash.yaml]",
       "kind": "json-config",
-      "count": 77
+      "count": 60
     },
     {
       "source": "free[pawdroid_sub.txt]",
       "kind": "share-sub",
-      "count": 5
+      "count": 8
     },
     {
       "source": "free[ruoshii_clash.yaml]",
       "kind": "yaml-config",
-      "count": 4172
+      "count": 2769
     },
     {
       "source": "free[ruoshii_v2ray.txt]",
       "kind": "share-sub",
-      "count": 600
+      "count": 599
     },
     {
       "source": "free[hulibuld]",
       "kind": "yaml-config",
-      "count": 39
+      "count": 57
     },
     {
       "source": "free[freeharbor]",
       "kind": "yaml-config",
-      "count": 1121
+      "count": 40
     },
     {
       "source": "free[freeharbor-verified]",
@@ -62,64 +62,40 @@
       "count": 32
     }
   ],
-  "raw": 5174,
+  "raw": 3667,
   "deduped": 1400,
   "tested": 1400,
-  "passed": 1311,
+  "passed": 1284,
   "kept": 100,
-  "fast": 95,
+  "fast": 96,
   "top": [
     {
-      "name": "jij-🇭🇰 [机房] 香港 香港 26.76MB/s",
-      "delay": 1102,
-      "mbps_hint": 26.76,
-      "type": "anytls",
-      "server": "zr4967ww79.365zhuanfaa7x2.com",
-      "port": 5752
-    },
-    {
-      "name": "jij-🇭🇰 [机房] 香港 香港 16.25MB/s",
-      "delay": 1075,
-      "mbps_hint": 16.25,
-      "type": "anytls",
-      "server": "zr4967ww79.365zhuanfaa7x2.com",
-      "port": 5717
-    },
-    {
-      "name": "jij-🇭🇰 [机房] 香港 香港 13.30MB/s",
-      "delay": 1173,
-      "mbps_hint": 13.3,
-      "type": "anytls",
-      "server": "zr4967ww79.365zhuanfaa7x2.com",
-      "port": 5758
-    },
-    {
       "name": "🇺🇸US_108|9.6MB/s|R002-260618 [712a67040d3e]",
-      "delay": 401,
+      "delay": 519,
       "mbps_hint": 9.6,
       "type": "http",
       "server": "138.199.35.206",
       "port": 9002
     },
     {
-      "name": "🇺🇸US_2059|9.0MB/s|R002-260618 [c3dbb088df2e]",
-      "delay": 362,
-      "mbps_hint": 9.0,
-      "type": "http",
-      "server": "138.199.35.209",
-      "port": 9002
-    },
-    {
       "name": "🇺🇸US_2205|9.0MB/s|Z001-260618 [f8d5c08f0046]",
-      "delay": 404,
+      "delay": 494,
       "mbps_hint": 9.0,
       "type": "http",
       "server": "138.199.35.214",
       "port": 9002
     },
     {
+      "name": "🇺🇸US_2059|9.0MB/s|R002-260618 [c3dbb088df2e]",
+      "delay": 588,
+      "mbps_hint": 9.0,
+      "type": "http",
+      "server": "138.199.35.209",
+      "port": 9002
+    },
+    {
       "name": "🇺🇸US_1850|8.6MB/s|R002-260618 [b61cb38d407a]",
-      "delay": 390,
+      "delay": 516,
       "mbps_hint": 8.6,
       "type": "http",
       "server": "138.199.35.214",
@@ -127,7 +103,7 @@
     },
     {
       "name": "🇺🇸US_2227|8.5MB/s|Z001-260618 [4f658b67b1a5]",
-      "delay": 367,
+      "delay": 524,
       "mbps_hint": 8.5,
       "type": "http",
       "server": "138.199.35.199",
@@ -135,7 +111,7 @@
     },
     {
       "name": "🇺🇸US_1760|8.3MB/s|R002-260618 [1ac4d958cac3]",
-      "delay": 391,
+      "delay": 528,
       "mbps_hint": 8.3,
       "type": "http",
       "server": "138.199.35.199",
@@ -143,10 +119,34 @@
     },
     {
       "name": "🇺🇸US_2210|8.2MB/s|Z001-260618 [3d59a7251372]",
-      "delay": 372,
+      "delay": 600,
       "mbps_hint": 8.2,
       "type": "http",
       "server": "138.199.35.201",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_2221|7.7MB/s|Z001-260618 [2b7e59ddc74e]",
+      "delay": 542,
+      "mbps_hint": 7.7,
+      "type": "http",
+      "server": "138.199.35.215",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_37|7.7MB/s|R002-260618 [2031b741041b]",
+      "delay": 594,
+      "mbps_hint": 7.7,
+      "type": "http",
+      "server": "138.199.35.206",
+      "port": 9002
+    },
+    {
+      "name": "🇺🇸US_2223|7.6MB/s|Z001-260618 [438ebe9e0acb]",
+      "delay": 583,
+      "mbps_hint": 7.6,
+      "type": "http",
+      "server": "138.199.35.210",
       "port": 9002
     }
   ],
